@@ -104,7 +104,7 @@
       {{ partial "site-navigation.html" . }}
       <div class="site-header-content">
         <h1 class="site-header-title text-reveal">{{ .Title | default .Site.Params.short_title }}</h1>
-        {{ with .Params.description }}
+        {{ with (.Params.short_description | default .Params.description) }}
         <p class="site-header-desc">{{ . }}</p>
         {{ end }}
       </div>
@@ -115,7 +115,7 @@
     {{ partial "site-navigation.html" . }}
     <div class="site-header-content">
       <h1 class="site-header-title text-reveal">{{ .Title | default .Site.Params.short_title }}</h1>
-      {{ with .Params.description }}
+      {{ with (.Params.short_description | default .Params.description) }}
       <p class="site-header-desc">{{ . }}</p>
       {{ end }}
     </div>
