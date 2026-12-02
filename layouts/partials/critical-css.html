@@ -6,6 +6,8 @@ body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Ro
 h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;letter-spacing:-0.02em;line-height:1.15}
 img{max-width:100%;height:auto}
 .site-header{position:relative;display:flex;flex-direction:column;overflow:hidden}
+.site-header:not(.site-header--home){min-height:440px}
+@media(max-width:767px){.site-header:not(.site-header--home){min-height:360px}}
 .site-header--home{min-height:100vh;min-height:100svh}
 .site-header-bg{position:absolute;inset:0;background-size:cover;background-position:center;height:120%;top:-10%}
 .site-header-overlay{position:relative;flex:1;display:flex;flex-direction:column;background:rgba(0,0,0,.4)}

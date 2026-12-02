@@ -108,6 +108,14 @@ body::before {
   height: 120%;
   top: -10%;
 }
+.site-header:not(.site-header--home) {
+  min-height: 440px;
+}
+@media (max-width: 767px) {
+  .site-header:not(.site-header--home) {
+    min-height: 360px;
+  }
+}
 .hero-video {
   position: absolute;
   top: 50%;
@@ -3762,53 +3770,6 @@ select:focus-visible,
   border-radius: 12px;
 }
 
-/* ============================================================
-   ╔══════════════════════════════════════════════════════╗
-   ║  REGISTER PAGE — LIGHT theme                          ║
-   ║  Dark photo-hero + dark footer bracket a clean warm    ║
-   ║  light page, so the white Yandex form blends in.       ║
-   ╚══════════════════════════════════════════════════════╝
-   ============================================================ */
-
-/* Re-light the palette tokens for this page only — every var-driven
-   component flips back to the warm light theme automatically. */
-body.page-register {
-  --color-primary: #9a3d0f;
-  --color-primary-dark: #6b3410;
-  --color-primary-darker: #2a1810;
-  --color-primary-accent: #50280b;
-  --color-heading: #1f1812;
-  --color-text: #2e2a26;
-  --color-muted: #6f6b66;
-  --color-btn: #9a3d0f;
-  --color-btn-hover: #b5470f;
-  --color-bg-warm: #f4f4f3;
-  --color-bg-cream: #ffffff;
-  --color-border: #e4e0d9;
-  --color-border-light: #efece6;
-  color-scheme: light;
-  background: #ffffff;
-}
-
-/* No fireplace ambience on the light page */
-body.page-register .ember-ambience {
-  display: none;
-}
-
-/* Subtle floating card so the white form reads on the white page */
-body.page-register .register-form-card {
-  border: 1px solid #ebe7e0;
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.06);
-}
-
-/* Keep the VPN warning as a normal light alert here */
-body.page-register .register-vpn-warning {
-  background: #fff3cd;
-  border-color: #ffc107;
-}
-body.page-register .register-vpn-warning p {
-  color: #664d03;
-}
 /* ========================
    FAQ Page
    ======================== */
