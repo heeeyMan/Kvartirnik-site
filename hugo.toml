@@ -97,10 +97,10 @@ buildFuture = true
     url = "/"
     weight = 1
 
-  [[menu.main]]
-    name = "Места"
-    url = "/bars/"
-    weight = 3
+  # [[menu.main]]
+  #   name = "Места"
+  #   url = "/bars/"
+  #   weight = 3
 
   [[menu.main]]
     name = "Архив"
