@@ -1,4 +1,16 @@
 {{ define "main" }}
+{{- $kvartirniki := where site.RegularPages "Section" "kvartirniki" -}}
+{{- $futureKvartirniki := where $kvartirniki "Date" "ge" now -}}
+{{- $hasOpenReg := false -}}
+{{- range $futureKvartirniki -}}
+  {{- with .Params.deadline_reg_date -}}
+    {{- if lt now (time .) -}}
+      {{- $hasOpenReg = true -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $hasOpenReg = true -}}
+  {{- end -}}
+{{- end -}}
 <div class="register">
 
   <!-- Соцсети -->
@@ -17,6 +29,7 @@
     </a>
   </div>
 
+  {{ if $hasOpenReg }}
   <!-- Форма -->
   <div class="register-form-card scroll-reveal">
     <script src="https://forms.yandex.ru/_static/embed.js"></script>
@@ -54,8 +67,19 @@
     </a>
   </div>
 
+  {{ else }}
+  <div class="register-form-card">
+    <div class="kv-empty-state">
+      <h2>Регистрация закрыта</h2>
+      <p>Сейчас нет квартирников с открытой регистрацией.</p>
+      <a href="/history/" class="cta-button cta-gradient">Перейти в архив</a>
+    </div>
+  </div>
+  {{ end }}
+
 </div>
 
+{{ if $hasOpenReg }}
 <script>
 window.onYandexFormLoad = function() {
   hideLoadingIndicator();
@@ -154,7 +178,10 @@ window.addEventListener('message', function(event) {
   }, 12000);
 })();
 window.addEventListener('resize', adjustIframeHeight);
+</script>
+{{ end }}
 
+<script>
 document.addEventListener('DOMContentLoaded', function() {
   var els = document.querySelectorAll('.scroll-reveal');
   if (!els.length) return;
